@@ -19,13 +19,12 @@ export const sum = (arr, k) => arr.reduce((s, x) => s + (Number(x[k]) || 0), 0);
 // Every rule is a tick box the trader answers honestly.
 export const RULES = [
   { id: 'slPlaced', rule: 7, label: () => 'Stop loss placed before entry' },
-  { id: 'lossOk', rule: 1, label: (L) => `Exited within the max loss (₹${L.maxLoss}, before tax)` },
-  { id: 'confirm5m', rule: 3, label: () => 'Entered after 5 min confirmation' },
-  { id: 'srLevel', rule: 3, label: () => 'Entry at a strong support or resistance' },
+  { id: 'lossOk', rule: 1, label: () => 'Exited with minimum loss' },
+  { id: 'confirm5m', rule: 3, label: () => 'Entry confirmation selected' },
   { id: 'expiryOk', rule: 4, label: () => 'Expiry not too close (or took the next expiry)', fnoOnly: true },
   { id: 'noOvertrade', rule: 5, label: (L) => `No overtrading (stopped after ${L.maxLossTrades} losing trades)` },
   { id: 'noGreed', rule: 6, label: () => 'No greed: trailed SL only on a clean chart' },
-  { id: 'targetOk', rule: 2, label: (L) => `Followed the profit rule (exit at ₹${L.targetMin}–${L.targetMax})`, profitOnly: true },
+  { id: 'targetOk', rule: 2, label: () => 'Followed the profit rule', profitOnly: true },
 ];
 
 // Ticks the trade has. Older trades saved before the tick boxes existed fall back to automatic checks.
@@ -35,8 +34,7 @@ export function resolveChecks(t, L, prior = 0) {
   return {
     slPlaced: c.slPlaced ?? num(t.stopLoss) > 0,
     lossOk: c.lossOk ?? (g == null || g >= -L.maxLoss),
-    confirm5m: !!c.confirm5m,
-    srLevel: !!c.srLevel,
+    confirm5m: (c.confirm5m === true || c.confirm5m === 'true') ? '5m' : (c.confirm5m || ''),
     expiryOk: !!c.expiryOk,
     noOvertrade: c.noOvertrade ?? prior < L.maxLossTrades,
     noGreed: !!c.noGreed,
@@ -48,7 +46,7 @@ export function evaluateTrade(t, L, prior = 0) {
   const c = resolveChecks(t, L, prior);
   const g = t.grossPnl;
   return RULES.filter((r) => (!r.fnoOnly || t.segment === 'fno') && (!r.profitOnly || g == null || g > 0))
-    .map((r) => ({ id: r.id, rule: r.rule, label: r.label(L), ok: !!c[r.id] }));
+    .map((r) => ({ id: r.id, rule: r.rule, label: r.label(L), ok: r.id === 'confirm5m' ? ['1m', '5m'].includes(c.confirm5m) : !!c[r.id] }));
 }
 
 // Evaluate all trades in order so rule 5 (earlier losses the same day) is right.

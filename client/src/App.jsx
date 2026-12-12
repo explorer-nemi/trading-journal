@@ -36,7 +36,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('tradelog_theme', theme);
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#0a0f1c' : '#f3f5fa');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#071329' : '#f3f5fa');
   }, [theme]);
 
   const load = useCallback(async () => {
@@ -93,7 +93,10 @@ export default function App() {
     <Ctx.Provider value={ctx}>
       <div className="shell">
         <nav className="nav" aria-label="Main">
-          <div className="brand"><span className="logo" />TradeLog</div>
+          <div className="brand">
+            <span className="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 22.5 13.2 16l4.1 4.1L25 11.5" /><path d="M19.5 11.5H25V17" /></svg></span>
+            <span>Trade<span className="brand-light">Log</span></span>
+          </div>
           {NAV.map(([to, label, icon, cls = '']) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `${cls} ${isActive ? 'on' : ''}`}>
               <Icon n={icon} size={20} /><span>{label}</span>

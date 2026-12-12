@@ -10,7 +10,7 @@ const OUTCOMES = ['Full success', 'Partial success', 'Break-even', 'Stopped out'
 const EMOTIONS = ['Calm', 'Confident', 'Frustrated', 'Overconfident', 'Anxious', 'Impatient', 'Fearful', 'Greedy'];
 export const MISTAKES = ['Overtrading', 'Risked too much', 'Exited too late', 'Ignored signals', 'Ignored stop loss', 'Greed', 'Revenge trading', 'Exited too early', 'FOMO entry', 'No clear plan', 'Against trend', 'No mistakes'];
 
-const NO_TICKS = { slPlaced: false, lossOk: false, confirm5m: false, srLevel: false, expiryOk: false, noOvertrade: false, noGreed: false, targetOk: false };
+const NO_TICKS = { slPlaced: false, lossOk: false, confirm5m: '', expiryOk: false, noOvertrade: false, noGreed: false, targetOk: false };
 const blank = (date) => ({
   date, session: 'day', segment: 'fno', underlying: 'NIFTY', optionType: 'CE', strike: '', expiry: '', symbol: '',
   direction: 'long', qty: '', entryPrice: '', exitPrice: '', stopLoss: '', target: '', fees: '',
@@ -242,11 +242,23 @@ export default function Journal() {
           <ul className="rules">
             {list.map((r) => (
               <li key={r.id} className={r.ok ? 'ok' : 'bad'}>
-                <label className="tick">
-                  <input type="checkbox" checked={!!f.checks[r.id]} onChange={(e) => setIn('checks', r.id, e.target.checked)} />
-                  <span className="box"><Icon n="check" size={13} /></span>
-                  <span>{r.label}</span>
-                </label>
+                {r.id === 'confirm5m' ? (
+                  <label className="field rule-choice">
+                    <span>{r.label}</span>
+                    <select value={f.checks.confirm5m || ''} onChange={(e) => setIn('checks', 'confirm5m', e.target.value)}>
+                      <option value="">Select entry timing</option>
+                      <option value="5m">After 5-minute confirmation</option>
+                      <option value="1m">After 1-minute confirmation</option>
+                      <option value="late">Late entry</option>
+                    </select>
+                  </label>
+                ) : (
+                  <label className="tick">
+                    <input type="checkbox" checked={!!f.checks[r.id]} onChange={(e) => setIn('checks', r.id, e.target.checked)} />
+                    <span className="box"><Icon n="check" size={13} /></span>
+                    <span>{r.label}</span>
+                  </label>
+                )}
                 <small>Rule {r.rule}</small>
                 {hint[r.id] && <em className="hint warn-t">{hint[r.id]}</em>}
               </li>

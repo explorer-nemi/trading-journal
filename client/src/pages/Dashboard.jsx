@@ -100,6 +100,13 @@ export default function Dashboard() {
         ) : <p className="mute">The curve appears after trades on two different days in this range.</p>}
       </section>
 
+      {plan?.note?.trim() && (
+        <section className="panel dashboard-note">
+          <div className="row between"><h2>Today's market notes</h2><Link to="/planner" className="link">Edit note</Link></div>
+          <p className="dashboard-note-text">{plan.note}</p>
+        </section>
+      )}
+
       <div className="two-col">
         <section className="panel">
           <div className="row between"><h2>Today's plan</h2><Link to="/planner" className="link">Open planner</Link></div>

@@ -26,8 +26,7 @@ const tradeSchema = new mongoose.Schema(
     checks: {
       slPlaced: Boolean, // rule 7
       lossOk: Boolean, // rule 1
-      confirm5m: { type: Boolean, default: false }, // rule 3
-      srLevel: { type: Boolean, default: false }, // rule 3
+      confirm5m: { type: String, enum: ['', '1m', '5m', 'late'], default: '' }, // rule 3
       expiryOk: { type: Boolean, default: false }, // rule 4
       noOvertrade: Boolean, // rule 5
       noGreed: { type: Boolean, default: false }, // rule 6

@@ -3,7 +3,7 @@ import { useApp } from '../store';
 import { Icon, money, nice, tone } from '../ui';
 import { sum } from '../rules';
 
-const QUICK = ['Mark support and resistance levels', 'Check Nifty OI and PCR', 'Re-read my 7 rules', 'Decide max trades for today', 'Review yesterday’s mistakes'];
+const QUICK = ['Mark support and resistance levels', 'Check Nifty OI and PCR', 'Re-read my 7 rules', 'Decide max trades for today', 'Review yesterday’s mistakes', 'Avoid late entries'];
 
 export default function Planner() {
   const { days, trades, today, saveDay, toast } = useApp();
