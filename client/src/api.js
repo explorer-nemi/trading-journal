@@ -25,4 +25,6 @@ export const api = {
   days: () => req('/days'),
   saveDay: (date, b) => req('/days/' + date, { method: 'PUT', body: b }), // { noTrade, note, todos }
   oi: (expiry, nearDays) => req(`/nifty/oi?nearDays=${nearDays ?? 1}` + (expiry ? `&expiry=${encodeURIComponent(expiry)}` : '')),
+  news: (refresh = false) => req('/news' + (refresh ? '?refresh=1' : '')),
+  newsLatest: (refresh = false) => req('/news/latest' + (refresh ? '?refresh=1' : '')),
 };

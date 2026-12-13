@@ -8,6 +8,7 @@ import tradesRouter from './routes/trades.js';
 import profileRouter from './routes/profile.js';
 import daysRouter from './routes/days.js';
 import oiRouter from './routes/oi.js';
+import newsRouter from './routes/news.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
@@ -28,6 +29,7 @@ app.use('/api/trades', tradesRouter);
 app.use('/api/profile', profileRouter);
 app.use('/api/days', daysRouter);
 app.use('/api/nifty/oi', oiRouter);
+app.use('/api/news', newsRouter);
 
 // Serve the built React app
 const dist = path.join(__dirname, '../client/dist');

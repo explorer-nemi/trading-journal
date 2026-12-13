@@ -20,6 +20,7 @@ const P = {
   note: 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',
   chevL: 'M15 6l-6 6 6 6',
   chevR: 'M9 6l6 6-6 6',
+  news: 'M4 5h13v14a1 1 0 001 1H5a1 1 0 01-1-1V5zm13 4h3v9a2 2 0 01-2 2M8 9h5M8 13h5M8 17h3',
 };
 export const Icon = ({ n, size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

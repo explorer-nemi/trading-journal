@@ -381,3 +381,39 @@ body {
 .greeks-table tbody tr:last-child th,.greeks-table tbody tr:last-child td{border-bottom:0}
 .greeks-table tbody tr.atm{background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .greeks-table tbody th{font-family:var(--mono);color:var(--text)}
+
+
+/* ---------- Market & Sector News ---------- */
+.news-sectors{display:flex;flex-wrap:wrap;gap:8px}
+.news-sectors .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.news-list{display:grid;gap:12px}
+.news-card{display:grid;gap:6px;transition:border-color .15s,transform .15s}
+.news-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.news-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.news-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.news-tag.sm{padding:1px 6px;font-size:.68rem}
+.news-src{font-size:.8rem;font-weight:700;color:var(--text)}
+.news-title{margin:0;font-size:1.02rem;line-height:1.4}
+.news-snip{margin:0;line-height:1.5}
+.news-mini-list{margin-top:8px}
+.news-mini strong{display:block;font-size:.9rem;line-height:1.35;margin-bottom:3px}
+.news-mini:hover strong{color:var(--accent)}
+.news-importance-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;font-size:.78rem;color:var(--mute)}
+.news-filter-bar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}
+.news-importance-filter{flex-wrap:wrap}
+.news-importance-filter .chip.importance-low.on{color:#b91c1c;border-color:#fca5a5;background:color-mix(in srgb,#fca5a5 22%,var(--surface))}
+.news-importance-filter .chip.importance-medium.on{color:#854d0e;border-color:#facc15;background:color-mix(in srgb,#facc15 22%,var(--surface))}
+.news-importance-filter .chip.importance-high.on{color:#166534;border-color:#4ade80;background:color-mix(in srgb,#4ade80 22%,var(--surface))}
+.news-date-filter{display:grid;gap:4px;color:var(--mute);font-size:.78rem;font-weight:650}
+.news-date-filter input{max-width:180px}
+.news-result-count{margin:8px 0}
+.news-importance-legend span,.importance-badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:750}
+.news-card.importance-low,.news-mini.importance-low{border-left:4px solid #fca5a5;background:color-mix(in srgb,#fca5a5 12%,var(--surface))}
+.news-card.importance-medium,.news-mini.importance-medium{border-left:4px solid #facc15;background:color-mix(in srgb,#facc15 12%,var(--surface))}
+.news-card.importance-high,.news-mini.importance-high{border-left:4px solid #4ade80;background:color-mix(in srgb,#4ade80 12%,var(--surface))}
+.news-importance-legend .importance-low,.importance-badge.importance-low{color:#b91c1c;background:color-mix(in srgb,#fca5a5 22%,var(--surface))}
+.news-importance-legend .importance-medium,.importance-badge.importance-medium{color:#854d0e;background:color-mix(in srgb,#facc15 22%,var(--surface))}
+.news-importance-legend .importance-high,.importance-badge.importance-high{color:#166534;background:color-mix(in srgb,#4ade80 22%,var(--surface))}
+:root[data-theme="dark"] .news-importance-legend .importance-low,:root[data-theme="dark"] .importance-badge.importance-low{color:#fecaca}
+:root[data-theme="dark"] .news-importance-legend .importance-medium,:root[data-theme="dark"] .importance-badge.importance-medium{color:#fef08a}
+:root[data-theme="dark"] .news-importance-legend .importance-high,:root[data-theme="dark"] .importance-badge.importance-high{color:#bbf7d0}

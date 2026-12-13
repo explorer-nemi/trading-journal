@@ -10,6 +10,7 @@ import Trades from './pages/Trades';
 import Planner from './pages/Planner';
 import Insights from './pages/Insights';
 import OiPage from './pages/OiPage';
+import NewsPage from './pages/NewsPage';
 import Profile from './pages/Profile';
 
 const NAV = [
@@ -19,6 +20,7 @@ const NAV = [
   ['/planner', 'Planner', 'todo'],
   ['/insights', 'Insights', 'chart'],
   ['/oi', 'Nifty OI', 'pulse'],
+  ['/news', 'News', 'news'],
   ['/profile', 'Profile', 'user', 'desk'],
 ];
 
@@ -126,6 +128,7 @@ export default function App() {
               <Route path="/planner" element={<Planner />} />
               <Route path="/insights" element={<Insights />} />
               <Route path="/oi" element={<OiPage />} />
+              <Route path="/news" element={<NewsPage />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="*" element={<Dashboard />} />
             </Routes>

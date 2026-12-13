@@ -5,6 +5,7 @@ import { useApp } from '../store';
 import { Bars, ExitTrack, Icon, Range, Stat, chartColors, money, nice, pct, tone } from '../ui';
 import { computeStats, groupBy, inRange, instrumentOf, sum } from '../rules';
 import { OiStrip } from './OiPage';
+import { NewsStrip } from './NewsPage';
 
 export default function Dashboard() {
   const { trades, evals, limits, days, saveDay, today, profile, theme } = useApp();
@@ -126,16 +127,19 @@ export default function Dashboard() {
         </section>
       </div>
 
-      <section className="panel">
-        <div className="row between"><h2>Latest trades</h2><Link to="/trades" className="link">See all</Link></div>
-        {trades.length === 0 && <p className="mute">No trades yet. <Link to="/trade/new" className="link">Log your first trade</Link>.</p>}
-        {trades.slice(0, 5).map((t) => (
-          <Link to={`/trade/${t._id}`} key={t._id} className="mini">
-            <span><strong>{t.symbol}</strong><small>{nice(t.date)} · {t.session === 'day' ? 'Day' : 'Afternoon'}</small></span>
-            <span className={'num ' + tone(t.grossPnl)}>{money(t.grossPnl, true)}</span>
-          </Link>
-        ))}
-      </section>
+      <div className="two-col">
+        <section className="panel">
+          <div className="row between"><h2>Latest trades</h2><Link to="/trades" className="link">See all</Link></div>
+          {trades.length === 0 && <p className="mute">No trades yet. <Link to="/trade/new" className="link">Log your first trade</Link>.</p>}
+          {trades.slice(0, 5).map((t) => (
+            <Link to={`/trade/${t._id}`} key={t._id} className="mini">
+              <span><strong>{t.symbol}</strong><small>{nice(t.date)} · {t.session === 'day' ? 'Day' : 'Afternoon'}</small></span>
+              <span className={'num ' + tone(t.grossPnl)}>{money(t.grossPnl, true)}</span>
+            </Link>
+          ))}
+        </section>
+        <NewsStrip />
+      </div>
     </>
   );
 }
