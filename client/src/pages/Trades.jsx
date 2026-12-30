@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { useApp } from '../store';
 import { exportCsv, parseCsv, rowToTrade } from '../csv';
+import { parseSbiOrderBook } from '../sbiPdf';
 import { Icon, money, nice, pct, tone } from '../ui';
 import { sum } from '../rules';
 
@@ -26,6 +27,7 @@ export default function Trades() {
   const [month, setMonth] = useState('all');
   const [open, setOpen] = useState(null);
   const fileRef = useRef();
+  const pdfRef = useRef();
 
   const months = [...new Set(trades.map((t) => t.date.slice(0, 7)))];
   const rows = trades.filter((t) => (seg === 'all' || t.segment === seg) && (ses === 'all' || t.session === ses) && (month === 'all' || t.date.startsWith(month)));
@@ -48,14 +50,47 @@ export default function Trades() {
     } catch (e) { toast(e.message); }
   }
 
+  async function importSbiPdf(file) {
+    if (!file) return;
+    try {
+      const parsed = await parseSbiOrderBook(file);
+      const importKey = (trade) => {
+        if (trade.strategy !== 'SBI Order Book Import') return '';
+        const refs = trade.analysis?.match(/orders\s+([\d:]+)\s*\/\s*([\d:]+)/i);
+        return refs ? refs.slice(1).join('/') : '';
+      };
+      const existing = new Set(trades.map(importKey).filter(Boolean));
+      const good = parsed.trades.filter((t) => {
+        const key = importKey(t);
+        if (key && existing.has(key)) return false;
+        if (key) existing.add(key);
+        return true;
+      });
+      if (!good.length) return toast('These SBI trades are already in your journal.');
+      const unmatched = parsed.unmatchedOrders
+        ? ` ${parsed.unmatchedOrders} unmatched execution(s) will be skipped.`
+        : '';
+      const contractWarning = parsed.trades.some((t) => t.analysis?.includes('does not include option type'))
+        ? ' This report omits option type, strike, and expiry, so BUY/SELL pairs are inferred by time and may be different contracts.'
+        : '';
+      if (!window.confirm(`Add ${good.length} completed trades from this SBI PDF?${contractWarning}${unmatched}`)) return;
+      const r = await api.bulkTrades(good);
+      await reload();
+      const skipped = parsed.unmatchedOrders + (r.skipped || 0);
+      toast(`Imported ${r.imported} SBI trades${skipped ? ` · skipped ${skipped}` : ''}`);
+    } catch (e) { toast(e.message || 'Could not read this PDF.'); }
+  }
+
   return (
     <>
       <header className="head">
         <div><h1>Trades</h1><p className="mute">{rows.length} of {trades.length} trades · gross <span className={'num ' + tone(sum(rows, 'grossPnl'))}>{money(sum(rows, 'grossPnl'), true)}</span></p></div>
         <div className="row gap wrap">
+          <button className="btn" onClick={() => pdfRef.current.click()}><Icon n="upload" size={16} /> Import SBI PDF</button>
           <button className="btn" onClick={() => fileRef.current.click()}><Icon n="upload" size={16} /> Import CSV</button>
           <button className="btn" onClick={() => exportCsv(trades)}><Icon n="download" size={16} /> Export</button>
           <Link to="/trade/new" className="btn primary"><Icon n="plus" size={16} /> Add trade</Link>
+          <input ref={pdfRef} type="file" accept=".pdf,application/pdf" hidden onChange={(e) => { importSbiPdf(e.target.files[0]); e.target.value = ''; }} />
           <input ref={fileRef} type="file" accept=".csv,text/csv" hidden onChange={(e) => { importFile(e.target.files[0]); e.target.value = ''; }} />
         </div>
       </header>

@@ -43,6 +43,7 @@ The Profile page also shows an "Install app" button when your browser allows it.
 - Planner quick-add includes “Avoid late entries”. A saved note for the current date is also shown on the dashboard.
 - The interface uses a restrained glass effect with readable translucent panels and an updated TradeLog mark. Dark/light themes remain available.
 - Older trades that stored confirmation as a boolean are read compatibly: `true` is treated as 5-minute confirmation. New values are stored as `1m`, `5m`, or `late`.
+- On the Trades page, Import SBI PDF accepts SBI Order Book and Trade Book PDFs and logs matched BUY/SELL executions. Some Trade Book reports omit option type, strike, and expiry; those pairs are inferred chronologically and should be checked against the broker report.
 
 ## F. Nifty OI troubleshooting
 - The default OI feed uses NSE's public option-chain web endpoint; it is not an official supported API. `OI_PROVIDER=angelone` selects the optional Angel One SmartAPI quote source.
